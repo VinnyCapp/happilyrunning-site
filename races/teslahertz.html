@@ -4,11 +4,46 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="icon" href="/assets/img/brand/hr-favicon.svg" type="image/svg+xml">
-  <title>Tesla Hertz Run — Happily Running</title>
-  <meta name="description" content="Four days, eight distances, one 10.48-mile loop. 150M, 100M, 100K, 50M, 50K (day/night), and 10M (day/night) — October 9-12, 2026, Rocky Point, NY.">
-  <link rel="stylesheet" href="/assets/css/site.css?v=109">
+  <title>Tesla Hertz Run: 15th Anniversary — Happily Running</title>
+  <meta name="description" content="Tesla Hertz turns 15. Four days, one price, one 10.48-mile loop, as many laps as you feel like. October 8-11, 2027, Rocky Point, NY.">
+  <link rel="stylesheet" href="/assets/css/site.css?v=110">
+  <style>
+    /* Tesla Hertz 15th Anniversary — page-scoped. Birthday flair = badge, confetti strip, stamps. Site tokens only. */
+    .th15 { --rust: #8b4a2e; }
+    .th15-head { display: flex; align-items: center; gap: clamp(0.9rem, 3vw, 1.5rem); flex-wrap: wrap; }
+    .th15-head h1 { margin-bottom: 1rem; }
+    .th15-badge { flex: none; width: clamp(72px, 14vw, 112px); aspect-ratio: 1; border-radius: 50%; background: var(--sunrise); color: var(--ink); display: grid; place-items: center; transform: rotate(-8deg); outline: 2px dashed var(--ink); outline-offset: -8px; box-shadow: 0 0 0 4px var(--sunrise); font-family: var(--font-display); font-size: clamp(1.9rem, 5vw, 3rem); line-height: 1; }
+    .th15-cta { margin-top: 1.75rem; }
+    .th15-cta small { display: block; margin-top: 0.6rem; color: var(--sage); font-size: 0.88rem; max-width: 46ch; }
+    .th15-confetti { height: 16px; background-color: var(--ink-deep); background-repeat: repeat-x; background-size: 132px 16px;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='132' height='16'%3E%3Crect x='4' y='5' width='7' height='4' fill='%23c49a5c' transform='rotate(-18 7 7)'/%3E%3Ccircle cx='24' cy='9' r='2.4' fill='%238fa891'/%3E%3Cpath d='M38 4l5 3-5 3z' fill='%23f7f2e3'/%3E%3Crect x='54' y='7' width='8' height='3' fill='%238b4a2e' transform='rotate(24 58 8)'/%3E%3Ccircle cx='74' cy='6' r='2' fill='%23d4ad6f'/%3E%3Crect x='86' y='5' width='4' height='6' fill='%238fa891' transform='rotate(-30 88 8)'/%3E%3Cpath d='M102 10l4-6 4 6z' fill='%23c49a5c'/%3E%3Ccircle cx='121' cy='9' r='2.2' fill='%23f7f2e3'/%3E%3C/svg%3E"); }
+    .th15-stamps { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 1rem 0 1.25rem; }
+    .th15-stamps li { border: 2px dashed var(--sunrise); color: var(--ink); background: var(--cream); font-family: var(--font-mono); font-size: 0.72rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; padding: 0.5rem 0.75rem; border-radius: var(--radius); }
+    .th15-stamps li:nth-child(1) { transform: rotate(-1.5deg); } .th15-stamps li:nth-child(2) { transform: rotate(1deg); } .th15-stamps li:nth-child(3) { transform: rotate(-0.8deg); }
+    .th15-callout { border: 2px dashed var(--sunrise); background: var(--cream); border-radius: var(--radius-lg); padding: 1rem 1.25rem; margin: 1.25rem 0 1.5rem; }
+    .th15-callout strong.th15-label { display: block; font-family: var(--font-ui); font-weight: 700; font-size: 0.82rem; letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 0.35rem; }
+    .th15-callout p { margin: 0; } .th15-callout p + p { margin-top: 0.6rem; }
+    section.th15-windows { padding: 0; }
+    .th15-wins { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.9rem; margin: 1.25rem 0; }
+    @media (min-width: 620px) { .th15-wins { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .th15-win { background: var(--cream); border: 1px solid rgba(26, 42, 46, 0.16); border-radius: var(--radius-lg); padding: 1.1rem 1.15rem; display: flex; flex-direction: column; gap: 0.5rem; }
+    .th15-win-head { display: flex; gap: 0.75rem; align-items: center; }
+    .th15-win-head svg { width: 2rem; height: 2rem; flex: none; }
+    .th15-win[data-icon="moon"] svg { color: var(--lake); } .th15-win[data-icon="sun"] svg { color: var(--sunrise); }
+    .th15-win-head b { font-family: var(--font-ui); font-weight: 700; font-size: 1.05rem; line-height: 1.2; display: block; }
+    .th15-win-head span { font-size: 0.9rem; color: var(--pine); }
+    .th15-win .btn { justify-content: center; width: 100%; margin-top: auto; }
+    .th15-win .btn.is-off { background: transparent; color: var(--mute); border: 2px dashed var(--mute-soft); cursor: default; pointer-events: none; transform: none; }
+    .th15-win-price { font-family: var(--font-mono); font-size: 0.74rem; letter-spacing: 0.03em; color: var(--pine); text-align: center; }
+    .th15-badge-low { align-self: flex-start; background: var(--rust); color: var(--cream); font-family: var(--font-mono); font-size: 0.7rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; padding: 0.28rem 0.55rem; border-radius: 3px; }
+    .th15-sold { font-family: var(--font-display); font-size: 1.25rem; color: var(--rust); margin-top: auto; }
+    .th15-sold + .th15-win-price { text-align: left; font-family: var(--font-body); font-size: 0.9rem; letter-spacing: 0; }
+    /* The site footer overflows by ~18px at 380px on every page (long email in a 2-col grid). Scoped fix here; the same two rules belong in site.css. */
+    .th15 .footer-grid > * { min-width: 0; } .th15 .footer-col a { overflow-wrap: anywhere; }
+    .th15-side small { display: block; color: var(--sage); font-size: 0.82rem; text-align: center; }
+  </style>
 </head>
-<body>
+<body class="th15">
 <header class="site-header">
   <nav class="nav" aria-label="Primary">
     <a href="/" class="brand" aria-label="Happily Running — Home"><img src="/assets/img/brand/hr-logo-lockup-horizontal.svg" alt="Happily Running" style="height:44px;"></a>
@@ -27,17 +62,22 @@
 
 <section class="race-hero" data-race="teslahertz">
   <div class="container">
-    <span class="eyebrow">October 9–12, 2026 · Rocky Point, NY</span>
-    <h1>Tesla <em>Hertz</em> Run</h1>
-    <p class="lede" style="color: var(--cream); max-width: 52ch;">Four days. Eight distances. One 10.48-mile loop through the Long Island Pine Barrens — you versus however many laps you're willing to commit to.</p>
+    <span class="eyebrow">October 8–11, 2027 · Rocky Point, NY</span>
+    <div class="th15-head"><h1>Tesla <em>Hertz</em> Run</h1><span class="th15-badge" role="img" aria-label="15th anniversary">15</span></div>
+    <p class="lede" style="color: var(--cream); max-width: 52ch;">Four days. One price. One 10.48-mile loop through the Long Island Pine Barrens, as many laps as you feel like.</p>
     <dl class="race-hero-meta">
       <div><dt>Loop</dt><dd>10.48 miles</dd></div>
       <div><dt>Surface</dt><dd>99.9% trail</dd></div>
       <div><dt>Aid stations</dt><dd>2 per loop</dd></div>
       <div><dt>Course closed</dt><dd>Mon 6 AM</dd></div>
     </dl>
+    <div class="th15-cta">
+      <a href="#windows" class="btn btn-accent">Register: $104.80</a>
+      <small>Total $108.24 with processing fee. That's about $7 less than last year's checkout. One ask: everybody brings something for the aid station.</small>
+    </div>
   </div>
 </section>
+<div class="th15-confetti" aria-hidden="true"></div>
 
 <div class="container">
 <div class="race-body">
@@ -48,10 +88,57 @@
     <p>The course lives in one of the most beautiful pieces of Long Island — the Pine Barrens. A 10.48-mile loop with so little outside-world interaction you forget there's a world outside it. Just you, the trail, and two road crossings per loop.</p>
     <p>Run it once. Run it fifteen times. Your call. Marked with pink and reflective flagging plus a few arrows for tricky spots — a great first-time trail race if you're worried about getting lost.</p>
 
-    <h2>A Word on Drop-Downs</h2>
-    <p>Whatever race you start, you must complete. Otherwise it's a DNF.</p>
-    <p>We realize that's not the norm anymore — most races offer drop-downs to shorter distances. But with a grocery store right across the street, ample support, crew access every five-ish miles, pacers, and a very generous cut-off for <em>all</em> races — the only thing stopping you is you.</p>
-    <p>Get after it.</p>
+    <h2>Tesla Hertz turns 15.</h2>
+    <p>So this year is a party. Every entry is $104.80. No distances to pick, no tiers. The loop is 10.48 miles, ten loops is 104.8, so it's a dollar a mile for a buckle.</p>
+
+    <h2>What's Included</h2>
+    <ul class="th15-stamps">
+      <li>Finisher award: included</li>
+      <li>Buckle at 10 loops: included</li>
+      <li>150-mile buckle at 15 loops: included</li>
+    </ul>
+    <p>Finish one loop and the award is yours. Finish ten and so is the buckle. Go all fifteen and you earn the 150-mile buckle. Nothing extra to buy to go home with hardware.</p>
+    <p><strong>Anniversary merch.</strong> The first two pieces are a BOCO trucker hat ($30) and a Patagonia Capilene Cool Ultra Hoody ($65, women's and men's). Exact design coming soon: snag one when you register if you trust us, or wait and we'll email you when the designs are ready. More anniversary merch will be announced early in the new year. Who knows, we might add some more stuff!</p>
+
+    <h2>The One Thing We Ask</h2>
+    <p><strong>Bring something for the aid station.</strong> The entry is this low because it's a party, and at a party everybody brings something. We're asking every runner to bring about $20 of sealed, store-bought snacks or drinks.</p>
+    <p>You'll pick what from our Stock List, so we don't end up with two hundred bags of chips and no pickles. We'll build that list from registration numbers and post it around early March, once we have a better idea how many of us there are, then email you a link. We cover the hot food and everything else.</p>
+
+    <h2>No DNFs This Year</h2>
+    <p>For our 15th, we're retiring three letters: DNF. Finish one loop and you're a finisher. Everyone who completes a loop goes home with something.</p>
+    <div class="th15-callout">
+      <strong class="th15-label">The one cut-off</strong>
+      <p>A loop only counts if you finish it by Monday at 6 AM. If it looks like you won't make it back in time, we'll talk with you before you head out on another one.</p>
+    </div>
+
+    <section class="th15-windows" data-api="https://tesla15.happilyrunning.com">
+      <h2 id="windows">Pick Your Start Window</h2>
+      <p>There are no distances this year. You pick when you start, and you run until you're done or until Monday at 6 AM. Show up any time inside your window and go.</p>
+      <div class="th15-wins">
+        <div class="th15-win" data-window="fri" data-icon="moon">
+          <div class="th15-win-head"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" fill="currentColor"/></svg><div><b>60 Hour · Friday night</b><span>Fri Oct 8 · start 6 PM to midnight</span></div></div>
+          <a class="btn btn-primary" href="https://tesla15.happilyrunning.com/register?window=fri">Start Friday night &rarr;</a>
+          <span class="th15-win-price">$104.80 · Total $108.24 (incl. fees)</span>
+        </div>
+        <div class="th15-win" data-window="sat1" data-icon="sun">
+          <div class="th15-win-head"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></g></svg><div><b>48 Hour · Saturday morning</b><span>Sat Oct 9 · start 6 AM to noon</span></div></div>
+          <a class="btn btn-primary" href="https://tesla15.happilyrunning.com/register?window=sat1">Start Saturday morning &rarr;</a>
+          <span class="th15-win-price">$104.80 · Total $108.24 (incl. fees)</span>
+        </div>
+        <div class="th15-win" data-window="sat2" data-icon="moon">
+          <div class="th15-win-head"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" fill="currentColor"/></svg><div><b>36 Hour · Saturday night</b><span>Sat Oct 9 · start 6 PM to midnight</span></div></div>
+          <a class="btn btn-primary" href="https://tesla15.happilyrunning.com/register?window=sat2">Start Saturday night &rarr;</a>
+          <span class="th15-win-price">$104.80 · Total $108.24 (incl. fees)</span>
+        </div>
+        <div class="th15-win" data-window="sun" data-icon="sun">
+          <div class="th15-win-head"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></g></svg><div><b>24 Hour · Sunday morning</b><span>Sun Oct 10 · start 6 AM to noon</span></div></div>
+          <a class="btn btn-primary" href="https://tesla15.happilyrunning.com/register?window=sun">Start Sunday morning &rarr;</a>
+          <span class="th15-win-price">$104.80 · Total $108.24 (incl. fees)</span>
+        </div>
+      </div>
+      <p>Spots in each window are limited. Chasing the 150-mile buckle? Start Friday night.</p>
+      <p>Runners going long need every hour they can get. If you're planning something shorter and can start later, please pick a later window and leave the early ones for the folks who need all the time.</p>
+    </section>
 
     <h2>Course Map</h2>
     <p>10.48-mile loop through the Pine Barrens. Full elevation profile and turn-by-turn coming soon.</p>
@@ -79,21 +166,26 @@
         <strong>Whiskey Girl</strong>
         <span>Mile 5.5</span>
         <span><a href="https://maps.app.goo.gl/b7ReiXp8wUHHPQnB7" target="_blank" rel="noopener">Open in Maps →</a></span>
-        <span style="color: var(--moss); font-weight: 600;">Crew: YES (may be restricted by distance)</span>
+        <span style="color: var(--moss); font-weight: 600;">Crew: YES (may be restricted by start window)</span>
       </li>
     </ul>
 
     <p style="margin-top: 1.5rem; padding: 1rem 1.25rem; background: var(--cream); border-left: 3px solid var(--moss); border-radius: var(--radius); font-size: 0.95rem;"><strong>On cups:</strong> we're cupless. Bring a collapsible cup or hydration vessel for the aid stations. We try to have cups for sale at $5, but you're responsible for showing up with something on you.</p>
 
+    <div class="th15-callout">
+      <strong class="th15-label">Stock the Station</strong>
+      <p>It's a party, so everybody brings something. You bring the Oreos. She brings the chips. He brings the peanut butter. They bring the pickles. We'll post the list around early March and email you a link to pick what you're bringing. We cover the hot food and everything else.</p>
+    </div>
+
     <h2>Pacers</h2>
-    <p>All pacers need to wear pacer bracelets and sign their own waiver. Pacers are allowed <strong>12 hours into a race, or during the dark hours, whichever comes first</strong>.</p>
-    <p><strong>150 milers must complete at least 1 lap on Friday night before taking a pacer.</strong></p>
-    <p>Pacers pick up their bracelet and drop off their waiver at the <strong>North Country</strong> aid station. Once they have it, they can start running with you at <strong>either</strong> aid station.</p>
-    <p>You can have as many pacers as you want over the course of your race, but only one can be on course with you at a time.</p>
-    <p style="color: var(--ash); font-style: italic;">If you think you'll need a pacer earlier than 12 hours into your race, reach out — happy to accommodate if possible.</p>
+    <p>All pacers need to wear pacer bracelets and sign their own waiver. Pacers are allowed <strong>when it's dark, or once you've completed 3 loops, whichever comes first</strong>.</p>
+    <p><strong>Pacers are $10.48 each this year.</strong> With the entry price this low, we're asking $10.48 for each pacer: a dollar a mile for one loop. Add one when you register, or any time until October 1 from the link in your confirmation email. Give us your pacer's name and email and we'll send them a link to sign up and sign their waiver ahead of time.</p>
+    <p>Pacers pick up their bracelet at the <strong>North Country</strong> aid station. Once they have it, they can start running with you at <strong>either</strong> aid station.</p>
+    <p>You can have up to three pacers over the weekend, but only one can be on course with you at a time.</p>
+    <p style="color: var(--ash); font-style: italic;">If you think you'll need a pacer earlier than that, reach out — happy to accommodate if possible.</p>
 
     <h2>Crew</h2>
-    <p>Crews are allowed at both aid stations. Depending on local rules, our permit, and total registration, we may restrict which distances can crew at Whiskey Girl.</p>
+    <p>Crews are allowed at both aid stations. Depending on local rules, our permit, and total registration, we may restrict which start windows can crew at Whiskey Girl.</p>
     <p>Your crew represents you — that means it's <strong>your</strong> responsibility to make sure they know the important info and the rules. If they do something they're not supposed to, it could mean your DQ. We haven't had to do this yet, but you should know.</p>
     <p>Also: a lot of you are our close friends. That doesn't mean you get to bend the rules. If you need to do something outside what we've laid out, reach out first — we're happy to figure it out with you when there's a good reason. There have been times we've had to cover for folks. Don't put us there.</p>
 
@@ -105,20 +197,34 @@
     <h2 style="margin-top: 3.5rem;">FAQ</h2>
     <div class="faq">
       <details>
-        <summary>Can I change distances?</summary>
+        <summary>Can I change my start window?</summary>
         <div class="faq-body">
-          <p>Yes, up until Wednesday before the race. Go to UltraSignup → Account → Registration History → "Edit" next to your race. <a href="https://ultrasignup.com/members/member_history.aspx" target="_blank" rel="noopener">Direct link here →</a></p>
-          <p>After Wednesday before the race, you can change distances on race day with us.</p>
+          <p>Yes, if there's room in the window you want. Use the "Manage my registration" link in your confirmation email to switch any time until October 1. The same link lets you add a pacer or gear and tell us about food allergies.</p>
+          <p>After October 1, or if the window you want is full, email <a href="mailto:races@happilyrunning.com">races@happilyrunning.com</a> and we'll move you if we can.</p>
+        </div>
+      </details>
+      <details>
+        <summary>What about awards?</summary>
+        <div class="faq-body">
+          <p>This year we're <em>all</em> winners. Seriously. Tesla has never been about competition.</p>
+          <p>We know it matters to some folks, so we'll post standings based on the distance you finish. But this year isn't about trying to come in first. It's about being out there, together.</p>
+        </div>
+      </details>
+      <details>
+        <summary>Refunds or deferrals?</summary>
+        <div class="faq-body">
+          <p>Because of this year's pricing, there are no refunds and no deferrals.</p>
+          <p>If something comes up, email <a href="mailto:races@happilyrunning.com">races@happilyrunning.com</a>. If we approve your request, we can offer a $104.80 credit toward another one of our events.</p>
         </div>
       </details>
       <details>
         <summary>When can I arrive and set up my area?</summary>
-        <div class="faq-body"><p>Depending on how many folks register, we'll stagger arrival based on your distance. Details will come in the race-week email.</p></div>
+        <div class="faq-body"><p>Depending on how many folks register, we'll stagger arrival based on your start window. Details will come in the race-week email.</p></div>
       </details>
       <details>
         <summary>When can I pick up my bib?</summary>
-        <div class="faq-body"><p>Check-in is 60 minutes before your start time. All you need is to grab your bib and shirt — don't stress timing. You can arrive up to 60 minutes before your start to set up an area, but bibs aren't available before then.</p>
-        <p>If you're not running the 150 or 100 miler, please don't arrive before 5 AM.</p></div>
+        <div class="faq-body"><p>Check-in is from the start of your window. All you need is to grab your bib — don't stress timing. You can arrive up to 60 minutes before your start to set up an area, but bibs aren't available before then.</p>
+        <p>If you're not starting Friday night, please don't arrive before 5 AM.</p></div>
       </details>
       <details>
         <summary>Hunters?</summary>
@@ -156,8 +262,10 @@
       <div class="map-thumb-overlay"><span>Parking layout</span></div>
     </a>
 
-    <h2 style="margin-top: 3.5rem;">Past Results</h2>
+    <p style="margin-top: 3.5rem;">This year's results are listed by loops completed and live on our own results page.</p>
+    <h2 style="margin-top: 1.5rem;">Past Results</h2>
     <ul style="list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1rem 0 0;">
+      <li><a href="https://ultrasignup.com/results_event.aspx?did=134293" target="_blank" rel="noopener" class="btn btn-outline" style="padding: 0.5rem 1rem; font-size: 0.85rem;">2026</a></li>
       <li><a href="https://ultrasignup.com/results_event.aspx?dtid=59766" target="_blank" rel="noopener" class="btn btn-outline" style="padding: 0.5rem 1rem; font-size: 0.85rem;">2025</a></li>
       <li><a href="https://ultrasignup.com/results_event.aspx?dtid=54895" target="_blank" rel="noopener" class="btn btn-outline" style="padding: 0.5rem 1rem; font-size: 0.85rem;">2024</a></li>
       <li><a href="https://ultrasignup.com/results_event.aspx?dtid=50817" target="_blank" rel="noopener" class="btn btn-outline" style="padding: 0.5rem 1rem; font-size: 0.85rem;">2023</a></li>
@@ -169,48 +277,33 @@
 
   <aside class="race-sidebar">
 
-    <div class="sidebar-card">
-      <h4>Registration — Open Now</h4>
-      <a href="https://ultrasignup.com/register.aspx?did=134293" target="_blank" rel="noopener" class="btn btn-primary" style="width: 100%; justify-content: center; margin: 1rem 0 0.5rem;">Register &rarr;</a>
+    <div class="sidebar-card th15-side">
+      <h4>15th Anniversary Entry</h4>
+      <a href="#windows" class="btn btn-accent" style="width: 100%; justify-content: center; margin: 1rem 0 0.5rem;">Register: $104.80</a>
+      <small>Total $108.24 with processing fee</small>
     </div>
 
     <div class="sidebar-card">
-      <h4>Distances &amp; Cut-offs</h4>
+      <h4>Start Windows</h4>
       <ul class="schedule-list">
         <li>
-          <span class="name">150 Miler<span class="miles">157.2 mi · 15 loops</span></span>
-          <span class="start">Fri 6 PM<span class="cutoff">60h cut-off</span></span>
+          <span class="name">60 Hour<span class="miles">Friday night</span></span>
+          <span class="start">Fri 6 PM–midnight<span class="cutoff">up to 60h</span></span>
         </li>
         <li>
-          <span class="name">100 Miler<span class="miles">104.8 mi · 10 loops</span></span>
-          <span class="start">Sat 6 AM<span class="cutoff">48h cut-off</span></span>
+          <span class="name">48 Hour<span class="miles">Saturday morning</span></span>
+          <span class="start">Sat 6 AM–noon<span class="cutoff">up to 48h</span></span>
         </li>
         <li>
-          <span class="name">100K<span class="miles">62.88 mi · 6 loops</span></span>
-          <span class="start">Sat 7 AM<span class="cutoff">47h cut-off</span></span>
+          <span class="name">36 Hour<span class="miles">Saturday night</span></span>
+          <span class="start">Sat 6 PM–midnight<span class="cutoff">up to 36h</span></span>
         </li>
         <li>
-          <span class="name">50 Miler<span class="miles">52.4 mi · 5 loops</span></span>
-          <span class="start">Sat 7 AM<span class="cutoff">47h cut-off</span></span>
-        </li>
-        <li>
-          <span class="name">50K Day<span class="miles">31.44 mi · 3 loops</span></span>
-          <span class="start">Sat 8 AM<span class="cutoff">46h cut-off</span></span>
-        </li>
-        <li>
-          <span class="name">50K Night<span class="miles">31.44 mi · 3 loops</span></span>
-          <span class="start">Sat 8 PM<span class="cutoff">34h cut-off</span></span>
-        </li>
-        <li>
-          <span class="name">10 Miler Night<span class="miles">10.48 mi · 1 loop</span></span>
-          <span class="start">Sat 8 PM<span class="cutoff">34h cut-off</span></span>
-        </li>
-        <li>
-          <span class="name">10 Miler Day<span class="miles">10.48 mi · 1 loop</span></span>
-          <span class="start">Sun 10 AM<span class="cutoff">20h cut-off</span></span>
+          <span class="name">24 Hour<span class="miles">Sunday morning</span></span>
+          <span class="start">Sun 6 AM–noon<span class="cutoff">up to 24h</span></span>
         </li>
       </ul>
-      <p class="schedule-meta">All races close Mon 6 AM</p>
+      <p class="schedule-meta">Everyone finishes by Mon 6 AM</p>
     </div>
 
     <div class="sidebar-card">
@@ -290,11 +383,47 @@
     <div class="footer-bottom">
       <p>© 2026 Happily Running. Built in the basement, run on the trails.</p>
       <p>Nichole &amp; Vinny</p>
-      <!-- BUILD:STAMP:START --><p class="build-stamp">site v1.0 - 2026-11-16</p><!-- BUILD:STAMP:END -->
+      <!-- BUILD:STAMP:START --><p class="build-stamp">site v1.1 - 2026-12-18</p><!-- BUILD:STAMP:END -->
     </div>
   </div>
 </footer>
 
-<script src="/assets/js/site.js?v=110"></script>
+<script>
+/* Tesla Hertz 15 — live start-window widget. Plain links work with JS off; any failure leaves them untouched. */
+(function () {
+  var sec = document.querySelector('.th15-windows[data-api]');
+  if (!sec || !window.fetch) return;
+  var ctl = window.AbortController ? new AbortController() : null;
+  var timer = setTimeout(function () { if (ctl) ctl.abort(); }, 4000);
+  fetch(sec.getAttribute('data-api').replace(/\/$/, '') + '/api/windows', { credentials: 'omit', signal: ctl ? ctl.signal : undefined })
+    .then(function (r) { if (!r.ok) throw new Error('bad status'); return r.json(); })
+    .then(function (d) {
+      clearTimeout(timer);
+      if (!d || !Array.isArray(d.windows)) return;
+      var closed = d.registration === 'closed';
+      d.windows.forEach(function (w) {
+        var card = sec.querySelector('.th15-win[data-window="' + w.key + '"]');
+        var btn = card && card.querySelector('a.btn');
+        if (!btn) return;
+        if (closed) {
+          var off = document.createElement('span');
+          off.className = 'btn is-off'; off.setAttribute('aria-disabled', 'true'); off.textContent = 'Registration opens soon';
+          btn.parentNode.replaceChild(off, btn);
+        } else if (w.status === 'soldout') {
+          var sold = document.createElement('span'); sold.className = 'th15-sold'; sold.textContent = 'Sold out';
+          btn.parentNode.replaceChild(sold, btn);
+          var line = card.querySelector('.th15-win-price');
+          line.innerHTML = 'Email <a href="mailto:races@happilyrunning.com">races@happilyrunning.com</a> to get on the list';
+        } else if (w.status === 'low' && typeof w.spots_left === 'number') {
+          var b = document.createElement('span'); b.className = 'th15-badge-low';
+          b.textContent = w.spots_left + (w.spots_left === 1 ? ' spot left' : ' spots left');
+          card.insertBefore(b, btn);
+        }
+      });
+    })
+    .catch(function () { clearTimeout(timer); });
+})();
+</script>
+<script src="/assets/js/site.js?v=111"></script>
 </body>
 </html>

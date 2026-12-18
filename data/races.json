@@ -130,82 +130,30 @@
     "teslahertz": {
       "slug": "teslahertz",
       "name": "Tesla Hertz Run",
-      "date": "October 9-12, 2026",
-      "date_iso": "2026-10-09",
-      "date_short": "Oct 9-12, 2026",
+      "date": "October 8-11, 2027",
+      "date_iso": "2027-10-08",
+      "date_short": "Oct 8-11, 2027",
       "location": "Rocky Point, NY",
       "distances": [
-        "150M",
-        "100M",
-        "100K",
-        "50M",
-        "50K Day",
-        "50K Night",
-        "10M",
-        "10M Night"
+        "Any number of 10.48-mile loops"
       ],
-      "distances_display": "150M · 100M · 100K · 50M · 50K day/night · 10M day/night",
+      "distances_display": "15th Anniversary · one price · any number of loops",
       "status": "open",
       "status_text": "Registration open",
-      "registration_url": "https://ultrasignup.com/register.aspx?did=134293",
+      "registration_url": "https://tesla15.happilyrunning.com/register",
       "pricing": {
-        "from": 45,
-        "next_increase": "2026-03-31",
+        "from": 104.8,
         "tiers": [
           {
-            "label": "150 Miler",
-            "price": 300,
-            "after": 350,
-            "after_date": "2026-03-31"
-          },
-          {
-            "label": "100 Miler",
-            "price": 225,
-            "after": 275,
-            "after_date": "2026-03-31"
-          },
-          {
-            "label": "100K",
-            "price": 175,
-            "after": 200,
-            "after_date": "2026-03-31"
-          },
-          {
-            "label": "50 Miler",
-            "price": 120,
-            "after": 150,
-            "after_date": "2026-03-31"
-          },
-          {
-            "label": "50K (Day)",
-            "price": 95,
-            "after": 115,
-            "after_date": "2026-03-31"
-          },
-          {
-            "label": "50K (Night)",
-            "price": 95,
-            "after": 115,
-            "after_date": "2026-03-31"
-          },
-          {
-            "label": "10 Miler",
-            "price": 45,
-            "after": 55,
-            "after_date": "2026-03-31"
-          },
-          {
-            "label": "Night 10M",
-            "price": 45,
-            "after": 55,
-            "after_date": "2026-03-31"
+            "label": "15th Anniversary entry (any start window)",
+            "price": 104.8
           }
         ]
       },
       "results_group_url": "https://ultrasignup.com/groups.aspx?gid=339",
-      "tagline": "The flagship. Four days. Eight distances.",
-      "date_end_iso": "2026-10-12",
-      "results_url": "https://ultrasignup.com/results_event.aspx?did=134293",
+      "tagline": "The flagship turns 15. Four days. One price.",
+      "date_end_iso": "2027-10-11",
+      "results_url": null,
       "next_edition": null,
       "image": "/assets/img/teslahertz-hero.jpg",
       "region": "NY"
