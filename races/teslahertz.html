@@ -429,7 +429,7 @@
           var sold = document.createElement('span'); sold.className = 'th15-sold'; sold.textContent = 'Sold out';
           btn.parentNode.replaceChild(sold, btn);
           var line = card.querySelector('.th15-win-price');
-          line.innerHTML = 'Email <a href="mailto:races@happilyrunning.com">races@happilyrunning.com</a> to get on the list';
+          line.innerHTML = '<a href="' + sec.getAttribute('data-api').replace(/\/$/, '') + '/waitlist?window=' + encodeURIComponent(w.key) + '">Join the waitlist</a> and we\u2019ll email you if a spot opens';
         } else if (w.status === 'low' && typeof w.spots_left === 'number') {
           var b = document.createElement('span'); b.className = 'th15-badge-low';
           b.textContent = w.spots_left + (w.spots_left === 1 ? ' spot left' : ' spots left');
