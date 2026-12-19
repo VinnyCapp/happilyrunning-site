@@ -573,7 +573,9 @@
 <script src="/assets/js/site.js?v=111"></script>
 <script>
 (() => {
-  const TSV_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vTyuiKwOaG-FhTHE03NfRN2wnURSt5RUxIQhNzcP71iKwjJAKb_8cELc0TIteDKoyMIQqYzMTnGJ02n/pub?gid=1534010301&single=true&output=tsv';
+  // Lifetime stats now live in this repo (data/teslahertz-lifetime-stats.tsv), not the published Google Sheet.
+  // Updated through Tesla Hertz 2026 (finishes only; DNF loops do not count). To add a year: regenerate the TSV, commit, deploy.
+  const TSV_URL = '/data/teslahertz-lifetime-stats.tsv';
   const LOOP_MI = 10.48;
   const BUCKLE_500 = 524;    // 50 loops
   const BUCKLE_1000 = 1048;  // 100 loops
