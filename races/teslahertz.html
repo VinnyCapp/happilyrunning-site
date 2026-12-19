@@ -51,7 +51,9 @@
     /* The site footer overflows by ~18px at 380px on every page (long email in a 2-col grid). Scoped fix here; the same two rules belong in site.css. */
     .th15 .footer-grid > * { min-width: 0; } .th15 .footer-col a { overflow-wrap: anywhere; }
     section.th15-party { padding: 0; }
-    .th15-party-list { list-style: none; padding: 0; margin: 1rem 0 0.75rem; display: grid; grid-template-columns: minmax(0, 1fr); gap: 0 1.5rem; max-height: 26rem; overflow-y: auto; border-top: 1px solid rgba(26, 42, 46, 0.16); }
+    .th15-party-h { font-family: var(--font-ui); font-weight: 700; font-size: 1.05rem; margin: 1.4rem 0 0; }
+    .th15-party-none { margin: 0.3rem 0 0; color: var(--pine); font-size: 0.92rem; }
+    .th15-party-list { list-style: none; padding: 0; margin: 0.4rem 0 0.75rem; display: grid; grid-template-columns: minmax(0, 1fr); gap: 0 1.5rem; max-height: 26rem; overflow-y: auto; border-top: 1px solid rgba(26, 42, 46, 0.16); }
     @media (min-width: 560px) { .th15-party-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
     .th15-party-list li { display: flex; flex-direction: column; padding: 0.5rem 0; border-bottom: 1px solid rgba(26, 42, 46, 0.16); }
     .th15-party-list b { font-family: var(--font-ui); font-weight: 700; } .th15-party-list span { font-size: 0.88rem; color: var(--pine); }
@@ -460,10 +462,15 @@
     .then(function (r) { if (!r.ok) throw new Error('bad status'); return r.json(); })
     .then(function (d) {
       clearTimeout(timer);
-      if (!d || !Array.isArray(d.runners)) return;
+      if (!d || !Array.isArray(d.windows)) return;
+      var total = d.windows.reduce(function (n, g) { return n + g.runners.length; }, 0);
       var esc = function (x) { return String(x == null ? '' : x).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
-      if (!d.runners.length) { box.innerHTML = '<p>The guest list is just opening. Be the first name on it.</p>'; return; }
-      box.innerHTML = '<ul class="th15-party-list">' + d.runners.map(function (r) { return '<li><b>' + esc(r.first) + ' ' + esc(r.last) + '</b><span>' + esc(r.city) + ', ' + esc(r.state) + '</span></li>'; }).join('') + '</ul>' +
+      if (!total) { box.innerHTML = '<p>The guest list is just opening. Be the first name on it.</p>'; return; }
+      box.innerHTML = d.windows.map(function (g) {
+        return '<h3 class="th15-party-h">' + esc(g.label) + '</h3>' + (g.runners.length
+          ? '<ul class="th15-party-list">' + g.runners.map(function (r) { return '<li><b>' + esc(r.first) + ' ' + esc(r.last) + '</b><span>' + esc(r.city) + ', ' + esc(r.state) + '</span></li>'; }).join('') + '</ul>'
+          : '<p class="th15-party-none">Nobody yet. Be the first.</p>');
+      }).join('') +
         (d.registration === 'open' ? '<p><a class="btn btn-outline" href="' + base + '/register">Add my name</a></p>' : '');
     })
     .catch(function () { clearTimeout(timer); });
