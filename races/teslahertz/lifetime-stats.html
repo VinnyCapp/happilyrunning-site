@@ -6,7 +6,7 @@
   <link rel="icon" href="/assets/img/brand/hr-favicon.svg" type="image/svg+xml">
   <title>Lifetime Stats — Tesla Hertz Run — Happily Running</title>
   <meta name="description" content="Look up your Tesla Hertz lifetime stats — total miles, loops, buckle progress, and where you stand on the all-time leaderboard.">
-  <link rel="stylesheet" href="/assets/css/site.css?v=110">
+  <link rel="stylesheet" href="/assets/css/site.css?v=111">
   <style>
     /* ————— THZ Stats page — inline styles ————— */
     .stats-hero {
@@ -850,9 +850,11 @@
     if (parts.length < 2) return;
     const first = parts[0];
     const last = parts.slice(1).join(' ');
+    // Match on the whole name too, so "leigh-ann-dufresne" (two-word first name) or a two-word surname still opens.
+    const flat = (x) => String(x || '').toLowerCase().replace(/[^a-z0-9 ]/g, '').replace(/\s+/g, ' ').trim();
     const match = sorted.find(r =>
       r.first.toLowerCase() === first && r.last.toLowerCase() === last
-    );
+    ) || sorted.find(r => flat(r.first + ' ' + r.last) === flat(clean));
     if (match) {
       searchInput.value = match.displayName;
       renderProfile(match);

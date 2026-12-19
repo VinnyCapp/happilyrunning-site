@@ -415,11 +415,13 @@ section { padding: clamp(3.5rem, 8vw, 7rem) 0; }
   gap: clamp(2rem, 6vw, 5rem);
   align-items: center;
 }
-@media (max-width: 820px) { .pitch { grid-template-columns: 1fr; } }
+/* !important: /timing/ sets two columns inline, which forced a 600px-wide page on phones. */
+@media (max-width: 820px) { .pitch { grid-template-columns: 1fr !important; } }
+.pitch > *, .pitch-stats > * { min-width: 0; }
 
 .pitch-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem 2rem; margin-top: 2.5rem; }
 .pitch-stat { border-top: 2px solid var(--trail-warm); padding-top: 0.75rem; }
-.pitch-stat-num { font-family: var(--font-display); font-size: 2.5rem; font-weight: 800; line-height: 1; color: var(--cream); font-variation-settings: "opsz" 144; }
+.pitch-stat-num { font-family: var(--font-display); font-size: clamp(1.5rem, 7vw, 2.5rem); font-weight: 800; line-height: 1; color: var(--cream); font-variation-settings: "opsz" 144; }
 .pitch-stat-label { font-size: 0.82rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--sage); margin-top: 0.4rem; }
 
 /* ————— Race-page hero ————— */
@@ -648,6 +650,9 @@ section { padding: clamp(3.5rem, 8vw, 7rem) 0; }
 .footer-col li { margin-bottom: 0.55rem; }
 .footer-col a { font-family: var(--font-ui); color: var(--sage); font-size: 0.92rem; font-weight: 500; }
 .footer-col a:hover { color: var(--paper); }
+/* Long email address overflowed the 2-column footer on narrow phones (≈18px sideways scroll on every page). */
+.footer-grid > * { min-width: 0; }
+.footer-col a { overflow-wrap: anywhere; }
 .footer-bottom {
   border-top: 1px solid rgba(240,236,224,0.1);
   padding-top: 1.5rem;
