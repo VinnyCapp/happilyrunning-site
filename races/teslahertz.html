@@ -50,6 +50,11 @@
     .th15-sold + .th15-win-price { text-align: left; font-family: var(--font-body); font-size: 0.9rem; letter-spacing: 0; }
     /* The site footer overflows by ~18px at 380px on every page (long email in a 2-col grid). Scoped fix here; the same two rules belong in site.css. */
     .th15 .footer-grid > * { min-width: 0; } .th15 .footer-col a { overflow-wrap: anywhere; }
+    section.th15-party { padding: 0; }
+    .th15-party-list { list-style: none; padding: 0; margin: 1rem 0 0.75rem; display: grid; grid-template-columns: minmax(0, 1fr); gap: 0 1.5rem; max-height: 26rem; overflow-y: auto; border-top: 1px solid rgba(26, 42, 46, 0.16); }
+    @media (min-width: 560px) { .th15-party-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .th15-party-list li { display: flex; flex-direction: column; padding: 0.5rem 0; border-bottom: 1px solid rgba(26, 42, 46, 0.16); }
+    .th15-party-list b { font-family: var(--font-ui); font-weight: 700; } .th15-party-list span { font-size: 0.88rem; color: var(--pine); }
     .th15-side small { display: block; color: var(--sage); font-size: 0.82rem; text-align: center; }
   </style>
 </head>
@@ -156,6 +161,11 @@
       </div>
       <p>Spots in each window are limited. Chasing the 150-mile buckle? Start Friday night.</p>
       <p>Runners going long need every hour they can get. If you're planning something shorter and can start later, please pick a later window and leave the early ones for the folks who need all the time.</p>
+    </section>
+
+    <section class="th15-party" data-api="https://tesla15.happilyrunning.com">
+      <h2 id="party">Who's Coming to the Party?</h2>
+      <div class="th15-party-body"><p><a href="https://tesla15.happilyrunning.com/party">See who's signed up so far &rarr;</a></p></div>
     </section>
 
     <h2>Course Map</h2>
@@ -437,6 +447,24 @@
           card.insertBefore(b, btn);
         }
       });
+    })
+    .catch(function () { clearTimeout(timer); });
+})();
+/* "Who's coming" list. With JS off, or if the request fails, the plain link above it stays. */
+(function () {
+  var sec = document.querySelector('.th15-party[data-api]');
+  if (!sec || !window.fetch) return;
+  var base = sec.getAttribute('data-api').replace(/\/$/, ''), box = sec.querySelector('.th15-party-body');
+  var ctl = window.AbortController ? new AbortController() : null, timer = setTimeout(function () { if (ctl) ctl.abort(); }, 4000);
+  fetch(base + '/api/party', { credentials: 'omit', signal: ctl ? ctl.signal : undefined })
+    .then(function (r) { if (!r.ok) throw new Error('bad status'); return r.json(); })
+    .then(function (d) {
+      clearTimeout(timer);
+      if (!d || !Array.isArray(d.runners)) return;
+      var esc = function (x) { return String(x == null ? '' : x).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+      if (!d.runners.length) { box.innerHTML = '<p>The guest list is just opening. Be the first name on it.</p>'; return; }
+      box.innerHTML = '<ul class="th15-party-list">' + d.runners.map(function (r) { return '<li><b>' + esc(r.first) + ' ' + esc(r.last) + '</b><span>' + esc(r.city) + ', ' + esc(r.state) + '</span></li>'; }).join('') + '</ul>' +
+        (d.registration === 'open' ? '<p><a class="btn btn-outline" href="' + base + '/register">Add my name</a></p>' : '');
     })
     .catch(function () { clearTimeout(timer); });
 })();
